@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Милые котята 🐱</title>
+    <style>
+        body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; font-family: sans-serif; overflow: hidden; }
+        #scary-image { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 999; }
+        .trigger-btn { padding: 20px 40px; font-size: 20px; cursor: pointer; background: #ff4757; color: white; border: none; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <button class="trigger-btn" onclick="startPrank()">Посмотреть на котиков! 🐾</button>
+
+    <img id="scary-image" src="https://reallunatic.github.io/Screamer/scary.jpg" alt="BOO!">
+    <audio id="scary-sound" src="https://reallunatic.github.io/Screamer/scream.mp3"></audio>
+
+    <script>
+        function startPrank() {
+            const img = document.getElementById('scary-image');
+            const sound = document.getElementById('scary-sound');
+            
+            // Скример сработает мгновенно при нажатии
+            img.style.display = 'block';
+            sound.play().catch(e => console.log("Нужен клик для звука"));
+            document.body.style.backgroundColor = "black";
+        }
+    </script>
+</body>
+</html>
